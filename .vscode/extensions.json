@@ -1,3 +1,8 @@
 {
-  "recommendations": ["github.vscode-github-actions"]
+  "recommendations": [
+    "github.vscode-github-actions",
+    "ms-python.autopep8",
+    "ms-python.pylint",
+    "ms-python.python"
+  ]
 }

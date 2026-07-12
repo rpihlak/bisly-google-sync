@@ -1,7 +1,24 @@
 name: sync
-on: workflow_dispatch
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
 jobs:
   run-script:
     runs-on: ubuntu-latest
     steps:
-      - run: true
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - run: echo "$GOOGLE_SERVICE_ACCOUNT_JSON" > service_account.json
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      - run: python sync.py
+        env:
+          BISLY_USERNAME: ${{ secrets.BISLY_USERNAME }}
+          BISLY_PASSWORD: ${{ secrets.BISLY_PASSWORD }}
+          METER_SERIALS: ${{ secrets.METER_SERIALS }}
+          GOOGLE_SPREADSHEET_KEY: ${{ secrets.GOOGLE_SPREADSHEET_KEY }}
